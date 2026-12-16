@@ -1,5 +1,7 @@
 # EntryLatch
 
+Live site: https://cunong05.github.io/EntryLatch/
+
 EntryLatch is a synthetic agentic shop website built for the Open Agentic
 Web Challenge. A messy sale chat message becomes a proposal, deterministic
 stock and arithmetic checks gate it, and the ledger is written only after
