@@ -15,7 +15,7 @@ background. The runtime lives only while the page is open.
 ## How it works
 
 1. A sale message arrives, for example: sold 3 coffee sachet, total 4500.
-2. The deterministic bilingual parser reads one item per proposal. The
+2. The deterministic English parser reads one item per proposal. The
    visitor key LLM assistant can interpret messy language, but it only
    calls the same declared actions; it never writes the ledger directly.
 3. The gate checks stock, stated total against the catalog total, price
@@ -59,7 +59,7 @@ runtime/LICENSE.txt).
   in this version, so nothing here contacts another site. A supplier
   peer needs a second public origin and a tested consent flow; the core
   confirmation gate ships first.
-- SKEMA-BERSAMA.md documents the shared schema: one catalog keyed by
+- SHARED-SCHEMA.md documents the shared schema: one catalog keyed by
   batchId, proposal and ledger fields, reorder rule and the exact
   snapshot byte format.
 
@@ -87,7 +87,7 @@ files for embedded secrets and em dashes.
 ## Significant update
 
 EntryLatch reuses small verified pieces from an earlier synthetic
-consignment prototype: catalog items and bilingual aliases, the parser
+consignment prototype: catalog items and aliases, the parser
 confidence ladder, anomaly rules, the reorder formula and the canonical
 snapshot row format. Everything visitor facing was built or significantly
 updated for this challenge after 11 November 2026:

@@ -33,7 +33,7 @@ function check(name, condition, extra = "") {
 // Wrong total: held with both numbers, human fix, then confirm.
 {
   const page = new ShopPage();
-  const result = page.proposeSale("laku gula 2 yaa total 25000");
+  const result = page.proposeSale("sold 2 sugar, total 25000");
   check("wrong total held", result.proposal.gateStatus === "held_total_mismatch");
   check("both totals shown", result.proposal.statedTotal === 25000 && result.proposal.expectedTotal === 32000);
   const blocked = page.writeLedger({ queueId: result.proposal.queueId, expectedVersion: result.version });
@@ -88,7 +88,7 @@ function check(name, condition, extra = "") {
   const page = new ShopPage();
   const low = page.readStock().lowStock;
   check("low stock list", JSON.stringify(low.map((r) => r.itemLabel))
-    === JSON.stringify(["Indomie Goreng", "UHT Milk", "Chicken Eggs"]));
+    === JSON.stringify(["Fried Instant Noodles", "UHT Milk", "Chicken Eggs"]));
   const milk = low.find((r) => r.itemLabel === "UHT Milk");
   check("milk reorder 30", milk.daysUntilEmpty === 0 && milk.need === 28 && milk.suggestedQty === 30);
 }

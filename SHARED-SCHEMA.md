@@ -9,7 +9,7 @@ All data is synthetic. Money is integer IDR units.
 |---|---|---|
 | batchId | integer | Stable item key. This replaces the angle B field itemId everywhere. |
 | itemLabel | string | Display name, for example Coffee Sachet. |
-| aliases | string array | Bilingual names the deterministic parser matches. |
+| aliases | string array | English names the deterministic parser matches. |
 | unitCost | integer | Supplier share per unit. |
 | unitPrice | integer | Catalog selling price per unit. |
 | packSize | integer | Reorder quantities round up to this pack size. |
