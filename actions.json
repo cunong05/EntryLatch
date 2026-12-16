@@ -1,0 +1,91 @@
+{
+    "actions": [
+        {
+            "connectsExternal": false,
+            "description": "Read the synthetic catalog and current state version. Changes nothing.",
+            "effect": "read",
+            "inputSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+            },
+            "name": "readCatalog",
+            "requiresApproval": false,
+            "type": "read"
+        },
+        {
+            "connectsExternal": false,
+            "description": "Read synthetic stock levels and the low stock reorder simulation. Changes nothing.",
+            "effect": "read",
+            "inputSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+            },
+            "name": "readStock",
+            "requiresApproval": false,
+            "type": "read"
+        },
+        {
+            "connectsExternal": false,
+            "description": "Create a sale proposal through the deterministic parser and stock and arithmetic gate. Never writes the ledger.",
+            "effect": "write",
+            "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                    "message": {
+                        "maxLength": 500,
+                        "minLength": 1,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "message"
+                ],
+                "type": "object"
+            },
+            "name": "proposeSale",
+            "requiresApproval": false,
+            "type": "write"
+        },
+        {
+            "connectsExternal": false,
+            "description": "Write one awaiting_confirmation proposal to the synthetic ledger and decrease stock. Cannot be undone in this session, always asks the visitor first.",
+            "effect": "irreversible",
+            "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                    "expectedVersion": {
+                        "minimum": 0,
+                        "type": "integer"
+                    },
+                    "queueId": {
+                        "maxLength": 20,
+                        "minLength": 1,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "queueId",
+                    "expectedVersion"
+                ],
+                "type": "object"
+            },
+            "name": "writeLedger",
+            "requiresApproval": true,
+            "type": "irreversible"
+        }
+    ],
+    "bringYourOwnKey": true,
+    "notBuilt": [
+        {
+            "name": "connectSupplier",
+            "reason": "A supplier peer needs a second public origin and a tested consent flow. The core confirmation gate ships first; nothing on this site contacts another site.",
+            "status": "cut from this version"
+        }
+    ],
+    "site": "EntryLatch",
+    "siteSuppliesTokens": false,
+    "synthetic": true,
+    "version": 1
+}

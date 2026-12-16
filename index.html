@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EntryLatch synthetic agentic shop</title>
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<main>
+<p><span class="badge">Synthetic demo data</span></p>
+<h1>EntryLatch</h1>
+<p>A synthetic agentic shop. A messy sale chat message becomes a proposal, deterministic stock and arithmetic checks gate it, and the ledger is written only after a human confirms in the queue. Nothing is recorded silently. The runtime lives only while this page is open.</p>
+<p class="muted">Declared actions: readCatalog and readStock (read), proposeSale (write, creates a proposal only), writeLedger (irreversible, always asks first). The agent network and actions are declared in <a href="agent-manifest.json">agent-manifest.json</a>, <a href="entrylatch.network.json">entrylatch.network.json</a> and <a href="actions.json">actions.json</a>. No supplier connection is built in this version, so nothing here contacts another site.</p>
+
+<section class="card" aria-labelledby="catalog-h">
+<h2 id="catalog-h">Catalog and stock (synthetic)</h2>
+<div class="wrap"><table>
+<thead><tr><th>Item</th><th>Unit price</th><th>Stock left</th><th>Sold</th><th>Status</th></tr></thead>
+<tbody id="catalog"></tbody>
+</table></div>
+<p class="muted">Prices are synthetic integer IDR units. Low stock uses the simulation rule warnDays 7 and coverDays 14.</p>
+<div id="reorder" aria-live="polite"></div>
+</section>
+
+<section class="card" aria-labelledby="inbox-h">
+<h2 id="inbox-h">Incoming sale message</h2>
+<p class="muted">This manual form uses the deterministic parser and gate only, so it works with no key. The assistant below can interpret messy language with your own LLM key, then the same deterministic gate decides. Your key is entered in the assistant settings, stays in your browser, is sent only to the LLM router you choose, and the saved setup can be deleted there. This site supplies no tokens and has no shared key.</p>
+<label for="msg">Messy sale chat message (synthetic examples)</label>
+<textarea id="msg" rows="3">sold 3 coffee sachet, total 4500, thanks</textarea>
+<div>
+<button type="button" class="secondary" data-example="sold 3 coffee sachet, total 4500, thanks">Example: correct sale</button>
+<button type="button" class="secondary" data-example="laku gula 2 yaa total 25000">Example: wrong total</button>
+<button type="button" class="secondary" data-example="sold 100 coffee sachet">Example: over stock</button>
+</div>
+<button type="button" id="propose">Propose sale with deterministic gate</button>
+<p id="inbox-msg" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-labelledby="queue-h">
+<h2 id="queue-h">Confirmation queue</h2>
+<p class="muted">A proposal changes nothing until confirmed. Blocked proposals cannot be confirmed. Rejecting writes no ledger entry and leaves stock unchanged. Confirming writes the ledger and cannot be undone in this session.</p>
+<div id="queue"></div>
+</section>
+
+<section class="card" aria-labelledby="ledger-h">
+<h2 id="ledger-h">Ledger (written only after confirmation)</h2>
+<div class="wrap"><table>
+<thead><tr><th>Entry</th><th>Item</th><th>Qty</th><th>Total</th><th>Stock after</th></tr></thead>
+<tbody id="ledger"></tbody>
+</table></div>
+<p id="ledger-empty" class="muted">No ledger entries yet.</p>
+</section>
+
+<section class="card" aria-labelledby="hash-h">
+<h2 id="hash-h">Daily snapshot hash</h2>
+<p class="muted">SHA-256 of the canonical JSON of the UTC day, stock rows and ledger entries. It detects silent changes after the snapshot. It does not prove the first record was correct.</p>
+<button type="button" id="hash-btn" class="secondary">Compute snapshot hash</button>
+<p>Hash: <code id="hash-out">not computed yet</code></p>
+<details><summary>Canonical JSON that was hashed</summary><pre id="hash-json"></pre></details>
+</section>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask EntryLatch</h2>
+  <p>The assistant reads the synthetic catalog and stock, proposes sales from messy messages, and asks you before any ledger write.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main>
+</body>
+</html>

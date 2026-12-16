@@ -1,0 +1,78 @@
+{
+    "actions": {
+        "agentTools": [
+            "readCatalog",
+            "readStock",
+            "proposeSale",
+            "writeLedger"
+        ],
+        "bridge": "./bridge/action-bridge.html",
+        "module": "./site-actions.js",
+        "version": 1
+    },
+    "agent_mcp": {
+        "available": false,
+        "front_man": "entrylatch_assistant",
+        "network": "entrylatch",
+        "protocol": "nsdeploy-agent-mcp/v1",
+        "reason": "This is a static bundle; a public MCP facade requires an application host."
+    },
+    "allowed_peers": [],
+    "brand": "EntryLatch Assistant",
+    "deployment": {
+        "browser_mock": false,
+        "direct_byok": true,
+        "direct_mcp_requires_cors": true,
+        "mode": "static",
+        "public_mcp_facade": false,
+        "self_contained_runtime": true
+    },
+    "linking": {
+        "exports": [
+            {
+                "aliases": [
+                    "entrylatch",
+                    "entrylatch_assistant"
+                ],
+                "front_man": "entrylatch_assistant",
+                "network": "entrylatch",
+                "url": "entrylatch"
+            }
+        ],
+        "imports": [],
+        "link_updates": {
+            "mode": "browser-local"
+        },
+        "protocol": "nsdeploy-link/v1"
+    },
+    "llm_router": {
+        "base_url": "https://api.otari.ai/api/v1",
+        "byok_router": "https://api.otari.ai/api/v1",
+        "mock": false
+    },
+    "networks": [
+        {
+            "description": "Ask about the synthetic catalog and stock, or send a messy sale message and confirm it before anything reaches the ledger.",
+            "front_man": "entrylatch_assistant",
+            "hocon": "./entrylatch.network.json",
+            "name": "entrylatch",
+            "sample_queries": [
+                "What is in the synthetic catalog and what is low on stock?",
+                "sold 3 coffee sachet, total 4500",
+                "laku gula 2 yaa total 25000",
+                "Can you take a real payment or deliver my order?"
+            ],
+            "tags": [
+                "agentified-website"
+            ]
+        }
+    ],
+    "peer_policy": {
+        "deny_origins": [],
+        "mode": "closed",
+        "note": "Local agents and page-local actions only. No supplier connection is built in this version."
+    },
+    "theme": {
+        "primary": "#0b6e4f"
+    }
+}

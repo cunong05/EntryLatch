@@ -1,0 +1,16 @@
+:root{color-scheme:light dark;--bg:#f7f5ef;--card:#fff;--ink:#1c1a15;--muted:#5b5648;--line:#d8d2c2;--accent:#0b6e4f;--warn:#9a3412;--bad:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#171611;--card:#221f19;--ink:#f2eee3;--muted:#c9c2ae;--line:#454034;--accent:#4cc38a;--warn:#f0a35e;--bad:#ff8a7a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.15rem;margin:.2em 0 .6em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:2px 10px;font-weight:700;font-size:.85rem}
+.muted{color:var(--muted)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.wrap{overflow-x:auto}
+label{display:block;font-weight:650;margin:10px 0 4px}textarea,input{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+button{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:650;cursor:pointer;margin:6px 6px 6px 0}
+button.secondary{background:transparent;color:var(--accent)}button.danger{background:transparent;border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.85rem;font-weight:650}
+.blocked{color:var(--bad);font-weight:700}.ok{color:var(--accent);font-weight:700}.warn{color:var(--warn);font-weight:700}
+code{word-break:break-all}pre{white-space:pre-wrap;word-break:break-all;background:var(--bg);padding:10px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

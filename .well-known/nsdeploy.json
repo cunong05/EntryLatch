@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "entrylatch",
+        "entrylatch_assistant"
+      ],
+      "front_man": "entrylatch_assistant",
+      "network": "entrylatch",
+      "url": "entrylatch"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
